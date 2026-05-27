@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Odontológico Sorria+</title>
+  <link rel="stylesheet" href="normalize.css">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="toast-container" class="toast-container"></div>
+
+
+  <div id="login-container" class="login-wrapper">
+    <div class="login-box">
+      <div class="logo-area">
+        <h1 class="main-title">Sorria+</h1>
+        <p class="sub-title">Sistema Odontológico</p>
+      </div>
+      <form id="login-form" class="form-login">
+        <div class="input-group">
+          <label for="login">Usuário</label>
+          <input id="login" type="text" placeholder="Digite seu usuário" required autocomplete="username">
+        </div>
+        <div class="input-group">
+          <label for="senha">Senha</label>
+          <input id="senha" type="password" placeholder="Digite sua senha" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn-primary">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+
+  <div id="dashboard-container" class="dashboard-wrapper hidden">
+
+    <header class="header-main">
+      <div class="header-logo">
+        <span class="logo-text">Sorria+</span>
+      </div>
+
+      <nav class="nav-links">
+        <button id="nav-btn-pacientes" class="nav-item active" onclick="trocarAba('pacientes')">Pacientes</button>
+        <button id="nav-btn-dentistas" class="nav-item" onclick="trocarAba('dentistas')">Dentistas</button>
+        <button id="nav-btn-consultas" class="nav-item" onclick="trocarAba('consultas')">Consultas</button>
+      </nav>
+
+      <div class="user-info-area">
+        <div class="profile-meta">
+          <span id="user-badge-name" class="user-name">Usuário</span>
+          <span id="user-badge-role" class="user-role">Cargo</span>
+        </div>
+        <button class="btn-logout-action" onclick="logout()">Sair</button>
+      </div>
+    </header>
+
+    <main class="content-container">
+
+
+      <section id="section-pacientes" class="module-section">
+        <div class="section-header">
+          <h2>Gerenciador de Pacientes</h2>
+          <button class="btn-success" onclick="openModal('paciente')">Cadastrar Paciente</button>
+        </div>
+        <div class="table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>CPF</th>
+                <th>Sexo</th>
+                <th>Nascimento</th>
+                <th>Telefone</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-pacientes"></tbody>
+          </table>
+        </div>
+      </section>
+
+
+      <section id="section-dentistas" class="module-section hidden">
+        <div class="section-header">
+          <h2>Gerenciador de Dentistas</h2>
+          <button class="btn-success" onclick="openModal('dentista')">Cadastrar Dentista</button>
+        </div>
+        <div class="table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>CRO</th>
+                <th>Especialidade</th>
+                <th>CPF</th>
+                <th>Sexo</th>
+                <th>Nascimento</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-dentistas"></tbody>
+          </table>
+        </div>
+      </section>
+
+
+      <section id="section-consultas" class="module-section hidden">
+        <div class="section-header">
+          <h2>Gerenciador de Consultas</h2>
+          <button class="btn-success" onclick="openModal('consulta')">Agendar Consulta</button>
+        </div>
+        <div class="table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Paciente</th>
+                <th>Dentista</th>
+                <th>Data/Hora</th>
+                <th>Procedimento</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-consultas"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+  <div id="modal-paciente" class="modal-wrapper hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-paciente-title">Paciente</h3>
+        <button class="btn-close" onclick="closeModal('paciente')">&times;</button>
+      </div>
+      <form id="form-paciente">
+        <input id="paciente-id" type="hidden">
+        <div class="form-group">
+          <label for="pac-nome">Nome Completo</label>
+          <input id="pac-nome" type="text" placeholder="Nome do paciente" required>
+        </div>
+        <div class="form-group">
+          <label for="pac-cpf">CPF</label>
+          <input id="pac-cpf" type="text" placeholder="000.000.000-00" required>
+        </div>
+        <div class="form-group">
+          <label for="pac-sexo">Sexo</label>
+          <select id="pac-sexo" required>
+            <option value="Feminino">Feminino</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="pac-nascimento">Data de Nascimento</label>
+          <input id="pac-nascimento" type="date" required>
+        </div>
+        <div class="form-group">
+          <label for="pac-telefone">Telefone</label>
+          <input id="pac-telefone" type="text" placeholder="(85) 90000-0000" required>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="closeModal('paciente')">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <div id="modal-dentista" class="modal-wrapper hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-dentista-title">Dentista</h3>
+        <button class="btn-close" onclick="closeModal('dentista')">&times;</button>
+      </div>
+      <form id="form-dentista">
+        <input id="dentista-id" type="hidden">
+        <div class="form-group">
+          <label for="dent-nome">Nome Completo</label>
+          <input id="dent-nome" type="text" placeholder="Nome do dentista" required>
+        </div>
+        <div class="form-group">
+          <label for="dent-nascimento">Data de Nascimento</label>
+          <input id="dent-nascimento" type="date" required>
+        </div>
+        <div class="form-group">
+          <label for="dent-cpf">CPF</label>
+          <input id="dent-cpf" type="text" placeholder="000.000.000-00" required>
+        </div>
+        <div class="form-group">
+          <label for="dent-sexo">Sexo</label>
+          <select id="dent-sexo" required>
+            <option value="Masculino">Masculino</option>
+            <option value="Feminino">Feminino</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="dent-cro">CRO</label>
+          <input id="dent-cro" type="text" placeholder="CRO-CE 0000" required>
+        </div>
+        <div class="form-group">
+          <label for="dent-especialidade">Especialidade</label>
+          <select id="dent-especialidade" required>
+            <option value="Clínico Geral">Clínico Geral</option>
+            <option value="Ortodontia">Ortodontia</option>
+            <option value="Clareamento dental">Clareamento dental</option>
+            <option value="Tratamento de canal">Tratamento de canal</option>
+            <option value="Extração de dente">Extração de dente</option>
+            <option value="Limpeza dental">Limpeza dental</option>
+            <option value="Implantodontia">Implantodontia</option>
+            <option value="Odontopediatria">Odontopediatria</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="closeModal('dentista')">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <div id="modal-consulta" class="modal-wrapper hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-consulta-title">Consulta</h3>
+        <button class="btn-close" onclick="closeModal('consulta')">&times;</button>
+      </div>
+      <form id="form-consulta">
+        <input id="consulta-id" type="hidden">
+        <div class="form-group">
+          <label for="cons-paciente">Paciente</label>
+          <select id="cons-paciente" required></select>
+        </div>
+        <div class="form-group">
+          <label for="cons-dentista">Dentista</label>
+          <select id="cons-dentista" required></select>
+        </div>
+        <div class="form-group">
+          <label for="cons-data">Data e Hora</label>
+          <input id="cons-data" type="datetime-local" required>
+        </div>
+        <div class="form-group">
+          <label for="cons-procedimento">Procedimento</label>
+          <select id="cons-procedimento" required>
+            <option value="Avaliação geral">Avaliação geral</option>
+            <option value="Limpeza dental">Limpeza dental</option>
+            <option value="Restauração (obturação)">Restauração (obturação)</option>
+            <option value="Extração de dente">Extração de dente</option>
+            <option value="Tratamento de canal">Tratamento de canal</option>
+            <option value="Manutenção de aparelho">Manutenção de aparelho</option>
+            <option value="Colocação de aparelho">Colocação de aparelho</option>
+            <option value="Clareamento dental">Clareamento dental</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cons-status">Status</label>
+          <select id="cons-status" required>
+            <option value="Agendada">Agendada</option>
+            <option value="Concluída">Concluída</option>
+            <option value="Cancelada">Cancelada</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="closeModal('consulta')">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
